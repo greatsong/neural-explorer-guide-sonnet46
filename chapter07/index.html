@@ -1,0 +1,2652 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="코드 한 줄 없이 슬라이더와 그림판으로 신경망을 가르치는 4차시 수업 운영 가이드 (Sonnet 4.6이 작성)">
+      
+      
+        <meta name="author" content="석리송 (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter06/">
+      
+      
+        <link rel="next" href="../chapter08/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>4차시 — 생성 모델, 마무리 - Neural Net Explorer 수업 가이드 — Sonnet 4.6판</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#4" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-header__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              4차시 — 생성 모델, 마무리
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 — 수업 준비
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 — 차시별 상세
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter08/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 — 부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-nav__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — 수업 준비
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — 수업 준비
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의 개요와 학습 성과 목표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사전 준비물 · 환경 안내
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 일람표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — 차시별 상세
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — 차시별 상세
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1차시 — 단일 뉴런 + 학습 원리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2차시 — 분류, 데이터, 평가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3차시 — 직접 만들고 큰 모델 체험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 — 생성 모델, 마무리
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 — 생성 모델, 마무리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        들어가며 — 분류에서 생성으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 50분 타임라인
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도입 (00–03분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="도입 (00–03분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p13-0315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P13 — 평균과 분포 (03–15분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P13 — 평균과 분포 (03–15분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 안내
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 1 — 평균 이미지: 가장 단순한 생성 모델
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 1 — 평균 이미지: 가장 단순한 생성 모델">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 2 — 분산 이미지: 어디서 다양성이 생기나
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 2 — 분산 이미지: 어디서 다양성이 생기나">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 3 — 보간: 첫 번째 생성 경험
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 3 — 보간: 첫 번째 생성 경험">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        수업 장면 예시
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        평균 방식의 한계 짚기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-1523" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 구조 이해 (15–23분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 구조 이해 (15–23분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 1: 구조를 그림으로 이해하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 1: 구조를 그림으로 이해하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오토인코더의 개념
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유: 여행 가방 압축
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-2330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 학습 (23–30분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 학습 (23–30분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 2: 학습 시켜보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 2: 학습 시켜보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 안내
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기다리는 동안: 짝 토론
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCE 손실 함수 짚기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-3043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 잠재 공간 탐험 (30–43분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 잠재 공간 탐험 (30–43분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        잠재 공간이란 무엇인가?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 3: 잠재 공간 탐험
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 3: 잠재 공간 탐험">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 순서
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트 (단계별)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        수업 장면 예시
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        잠재 공간 슬라이더 탐험
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4350" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        마무리 (43–50분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="마무리 (43–50분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4차시 전체 회고
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        생성 AI 큰 그림 연결
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        한 줄 소감 활동
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 예상 Q&amp;A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 평가 체크리스트
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 오개념 주의 포인트
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 오개념 주의 포인트">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ai-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 1: "생성 AI는 분류 AI와 완전히 다른 종류다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 2: "잠재 공간 = 암호 코드, 비밀번호 같은 것"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 3: "잠재 차원이 클수록 더 좋은 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 4: "디코더는 인코더를 거꾸로 실행하는 것이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 확장 활동 — 빠른 학생용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 보충 활동 — 어려워하는 학생용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4차시를 마치며 — 교사를 위한 노트
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — 부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — 부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    통합 평가 루브릭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    운영 팁 모음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        들어가며 — 분류에서 생성으로
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 50분 타임라인
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0003" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도입 (00–03분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="도입 (00–03분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p13-0315" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P13 — 평균과 분포 (03–15분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P13 — 평균과 분포 (03–15분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 안내
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 1 — 평균 이미지: 가장 단순한 생성 모델
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 1 — 평균 이미지: 가장 단순한 생성 모델">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 2 — 분산 이미지: 어디서 다양성이 생기나
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 2 — 분산 이미지: 어디서 다양성이 생기나">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 3 — 보간: 첫 번째 생성 경험
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 3 — 보간: 첫 번째 생성 경험">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        수업 장면 예시
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        평균 방식의 한계 짚기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-1523" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 구조 이해 (15–23분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 구조 이해 (15–23분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 1: 구조를 그림으로 이해하기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 1: 구조를 그림으로 이해하기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오토인코더의 개념
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        비유: 여행 가방 압축
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-2330" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 학습 (23–30분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 학습 (23–30분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 2: 학습 시켜보기
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 2: 학습 시켜보기">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 안내
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기다리는 동안: 짝 토론
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bce" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BCE 손실 함수 짚기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p14-3043" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P14 오토인코더 — 잠재 공간 탐험 (30–43분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P14 오토인코더 — 잠재 공간 탐험 (30–43분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        잠재 공간이란 무엇인가?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        탭 3: 잠재 공간 탐험
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="탭 3: 잠재 공간 탐험">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        활동 순서
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        교사 멘트 (단계별)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        수업 장면 예시
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        잠재 공간 슬라이더 탐험
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4350" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        마무리 (43–50분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="마무리 (43–50분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4차시 전체 회고
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        생성 AI 큰 그림 연결
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        한 줄 소감 활동
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 예상 Q&amp;A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 평가 체크리스트
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_22" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 오개념 주의 포인트
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 오개념 주의 포인트">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-ai-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 1: "생성 AI는 분류 AI와 완전히 다른 종류다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 2: "잠재 공간 = 암호 코드, 비밀번호 같은 것"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 3: "잠재 차원이 클수록 더 좋은 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 4: "디코더는 인코더를 거꾸로 실행하는 것이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_23" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 확장 활동 — 빠른 학생용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 보충 활동 — 어려워하는 학생용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4차시를 마치며 — 교사를 위한 노트
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../chapter04/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 2 — 차시별 상세
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="4">4차시 — 생성 모델, 마무리<a class="headerlink" href="#4" title="Permanent link">&para;</a></h1>
+<h2 id="_1">들어가며 — 분류에서 생성으로<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>지난 세 차시를 돌아보면, 우리는 줄곧 "보고 맞히는" 일을 해왔다. 뉴런 하나가 직선을 긋는 법을 배웠고(1차시), 데이터로 입시 합격을 예측했으며(2차시), 직접 그린 손글씨를 모델이 인식하게 만들었다(3차시). 모두 <strong>입력 → 라벨</strong>의 방향이었다.</p>
+<p>오늘은 방향을 뒤집는다.</p>
+<p><strong>라벨 → 그림</strong>, 혹은 <strong>코드 → 새로운 이미지</strong>. 우리가 "생성 AI"라고 부르는 것들 — ChatGPT가 글을 쓰고, DALL·E가 그림을 그리고, Sora가 영상을 만드는 것 — 의 핵심 원리가 바로 이 방향 전환에 있다.</p>
+<p>그런데 여기서 중요한 메시지가 하나 있다. 생성 AI는 분류 AI와 <strong>완전히 다른 종류의 기술</strong>이 아니다. 같은 신경망 원리 위에서 작동한다. 가중치, 편향, 활성화 함수, 역전파 — 1차시부터 쌓아온 그 개념들이 생성 모델에도 그대로 살아 있다. 방향만 달라졌을 뿐이다.</p>
+<p>이 한 문장을 수업이 끝날 때 학생들이 체감으로 알게 되는 것, 그것이 4차시의 가장 큰 목표다.</p>
+<hr />
+<h2 id="_2">🎯 학습 목표<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>이번 차시가 끝나면 학생들은 다음을 할 수 있어야 한다.</p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 평균 이미지가 가장 단순한 생성 모델임을 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 오토인코더의 구조(인코더 → 잠재 코드 → 디코더)를 그림으로 나타낼 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 잠재 공간이란 무엇인지 자신만의 언어로 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 잠재 공간에서 클릭이나 슬라이더로 새 그림을 생성하는 경험을 직접 한다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 분류와 생성이 같은 신경망 원리에서 나온다는 것을 말로 표현할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> ChatGPT·Stable Diffusion의 큰 그림을 잠재 공간 개념과 연결해 설명할 수 있다</li>
+</ul>
+<hr />
+<h2 id="50">⏱️ 50분 타임라인<a class="headerlink" href="#50" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>시간</th>
+<th>내용</th>
+<th>형태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–03분</td>
+<td>도입: 분류 → 생성, 3차시 회고</td>
+<td>전체 강의</td>
+</tr>
+<tr>
+<td>03–15분</td>
+<td>P13 평균과 분포 (3탭: 평균·분산·보간)</td>
+<td>개인+짝 활동</td>
+</tr>
+<tr>
+<td>15–30분</td>
+<td>P14 ① 구조 이해 + ② 오토인코더 학습</td>
+<td>개인 활동</td>
+</tr>
+<tr>
+<td>30–43분</td>
+<td>P14 ③ 잠재 공간 탐험 (클릭, 슬라이더, 보간)</td>
+<td>짝 활동</td>
+</tr>
+<tr>
+<td>43–50분</td>
+<td>마무리 회고 + 큰 그림 + 한 줄 소감</td>
+<td>전체 토론</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0003">도입 (00–03분)<a class="headerlink" href="#0003" title="Permanent link">&para;</a></h2>
+<h3 id="_3">교사 멘트<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>"오늘이 마지막 차시예요. 지금까지 우리는 그림을 보고 라벨을 맞히는 분류를 했죠. 오늘은 그 반대 방향을 봅니다 — 라벨이나 코드에서 그림을 만드는 일, 즉 <strong>생성</strong>이에요. ChatGPT가 글 쓰는 거, DALL·E가 그림 그리는 거, 다 생성이에요. 그게 어떻게 가능한지 오늘 직접 알게 될 거예요."</p>
+</blockquote>
+<p>짧게 3차시 회고를 곁들인다. "지난 시간에 여러분이 직접 그린 손글씨로 모델을 학습시켰잖아요. 그 모델은 여러분 그림의 패턴을 <strong>압축</strong>해서 기억했어요. 오늘은 그 압축된 정보에서 <strong>반대 방향</strong>으로 그림을 꺼내는 방법을 배울 거예요."</p>
+<div class="admonition tip">
+<p class="admonition-title">교사 노트</p>
+<p>도입에서 "반대 방향"이라는 단어를 명확히 쓰는 게 중요하다. 학생들은 3차시까지 항상 '입력 → 출력' 방향만 경험했다. 방향 전환 감각이 생겨야 P13, P14가 훨씬 잘 들어온다.</p>
+</div>
+<hr />
+<h2 id="p13-0315">P13 — 평균과 분포 (03–15분)<a class="headerlink" href="#p13-0315" title="Permanent link">&para;</a></h2>
+<h3 id="_4">활동 안내<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>페이즈 13은 세 개의 탭으로 이루어져 있다.</p>
+<ul>
+<li><strong>탭 1 — 평균 이미지</strong>: 각 클래스(네모/동그라미)의 모든 그림을 픽셀 단위로 평균낸 결과를 시각화</li>
+<li><strong>탭 2 — 분산 이미지</strong>: 각 픽셀이 얼마나 자주 흔들리는지(변화가 큰지) 색깔로 표현</li>
+<li><strong>탭 3 — 보간 생성</strong>: 두 클래스 평균 사이를 슬라이더로 이동하며 새 그림 만들기</li>
+</ul>
+<h3 id="1">탭 1 — 평균 이미지: 가장 단순한 생성 모델<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h4 id="_5">교사 멘트<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"탭 1 보세요. 24장 네모 그림의 각 픽셀을 그냥 평균내면 어떻게 될까요? 직접 확인해봐요."</p>
+</blockquote>
+<p>학생들이 평균 이미지를 확인한 뒤:</p>
+<blockquote>
+<p>"흐릿하지만 네모 모양이 보이죠? 이게 사실 <strong>첫 번째 생성 모델</strong>이에요. 데이터의 중심을 찾아서 그걸 출력으로 내놓는 거예요. 복잡한 알고리즘 없이 그냥 픽셀 평균인데, 그럴듯한 '전형적인 네모'를 만들어냈어요."</p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">왜 평균이 '생성'인가?</p>
+<p>평균 이미지는 단순히 데이터를 요약하는 것처럼 보이지만, 본질적으로는 <strong>학습 데이터에 없던 새로운 이미지를 만들어내는 행위</strong>다. 24장의 네모 중 그 정확한 모양의 그림은 존재하지 않는다. 평균 이미지는 모든 그림의 '공통분모'를 뽑아낸 새 그림이다. 이 관점 전환이 학생들에게 생성 AI의 직관을 심어준다.</p>
+</div>
+<h3 id="2">탭 2 — 분산 이미지: 어디서 다양성이 생기나<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<h4 id="_6">교사 멘트<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"탭 2. 분산 이미지 보세요. 밝은 색으로 표시된 픽셀은 그림마다 '켜졌다 꺼졌다' 변화가 큰 곳이에요. <strong>이 자리가 다양성이 있는 곳</strong>이에요. 반대로 어두운 자리는? 어느 그림에서나 거의 같은 값이에요."</p>
+<p>"모델이 새 그림을 만들 때 변화를 줄 수 있는 영역이 바로 이 밝은 자리예요. 분산이 크다 = 창의적인 여지가 있다, 이렇게 기억해도 좋아요."</p>
+</blockquote>
+<h3 id="3">탭 3 — 보간: 첫 번째 생성 경험<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<h4 id="_7">교사 멘트<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"탭 3. 보간 슬라이더를 천천히 움직여보세요. 0이면 네모 평균, 1이면 동그라미 평균. 0.5에 두면?"</p>
+</blockquote>
+<p>학생들이 중간값 그림을 확인한 뒤:</p>
+<blockquote>
+<p>"두 모양이 섞인 그림이 나왔죠? 학습 데이터에 없던 그림이에요. 이게 <strong>새로운 그림</strong>이에요."</p>
+</blockquote>
+<h4 id="_8">수업 장면 예시<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>민지: "와, 슬라이더 0.5에 두니까 네모도 동그라미도 아닌 모양이 나왔어요!"</p>
+<p>교사: "축하해요. <strong>지금 여러분이 첫 생성 AI를 만진 거예요.</strong> 비록 단순한 픽셀 평균이지만, 새로운 그림을 만들어낸 원리는 Stable Diffusion과 다르지 않아요. 데이터의 '중간 어딘가'를 탐험하는 거예요."</p>
+<h4 id="_9">평균 방식의 한계 짚기<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"근데 평균은 너무 흐릿해요. 진짜 그림처럼 또렷하고 그럴듯한 새 그림을 만들려면 더 정교한 방법이 필요해요. 그게 오토인코더예요."</p>
+</blockquote>
+<p>이 한 문장이 P14로 넘어가는 자연스러운 전환점이 된다.</p>
+<div class="admonition tip">
+<p class="admonition-title">교사 노트</p>
+<p>보간 슬라이더를 학생들이 직접 조작하는 이 순간이 4차시에서 가장 중요한 '첫 번째 감동 포인트'다. "내가 새 그림을 만들었다"는 경험이 P14의 잠재 공간 탐험과 연결될 때 학습 효과가 배가된다.</p>
+</div>
+<hr />
+<h2 id="p14-1523">P14 오토인코더 — 구조 이해 (15–23분)<a class="headerlink" href="#p14-1523" title="Permanent link">&para;</a></h2>
+<h3 id="1_1">탭 1: 구조를 그림으로 이해하기<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<h4 id="_10">오토인코더의 개념<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<p>오토인코더는 두 신경망을 하나로 합친 구조다.</p>
+<table>
+<thead>
+<tr>
+<th>구성 요소</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>인코더</strong></td>
+<td>그림(64픽셀) → 잠재 코드(2개 숫자)로 압축</td>
+</tr>
+<tr>
+<td><strong>잠재 코드 z</strong></td>
+<td>그림의 핵심 정보를 담은 '좌표'</td>
+</tr>
+<tr>
+<td><strong>디코더</strong></td>
+<td>잠재 코드(2개 숫자) → 그림(64픽셀)으로 복원</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_11">교사 멘트<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"페이즈 14, 탭 1. 오토인코더 구조를 봐요. 핵심은 이거예요 — <strong>64개 숫자(픽셀)를 단 2개 숫자로 줄였다가 다시 64개로 복원하는 거예요.</strong> 가운데 그 2개 숫자를 '잠재 코드(z)'라고 불러요."</p>
+<p>"재밌는 건 학습 방식이에요. <strong>입력과 출력 목표가 같아요.</strong> 그림을 집어넣으면 같은 그림이 나오도록 학습시키는 거예요. 왜 그렇게 할까요?"</p>
+</blockquote>
+<p>학생들이 생각할 시간을 30초 준다.</p>
+<blockquote>
+<p>"64개 픽셀을 단 2개로 압축했다가 다시 64개로 복원해야 하니까, 그 2개 숫자에 그림의 <strong>가장 중요한 정보</strong>가 담길 수밖에 없어요. 이걸 <strong>차원 축소(dimensionality reduction)</strong>라고도 해요."</p>
+</blockquote>
+<h4 id="_12">비유: 여행 가방 압축<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>잠재 코드를 이해하는 가장 직관적인 비유는 여행 가방이다.</p>
+<blockquote>
+<p>"여행 갈 때 옷 10벌을 캐리어에 다 넣다가 기내용 가방으로만 여행해야 한다면? 진짜 꼭 필요한 것만 골라야 하죠. 인코더가 하는 일이 그거예요 — 64픽셀의 이미지에서 2개 숫자라는 '기내용 가방'으로 짐을 압축하는 것. 그러면 그 2개 숫자에 이미지의 정수가 담기게 되고, 디코더가 거기서 다시 전체 그림을 펼쳐낼 수 있어요."</p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">인코더와 디코더는 별개의 신경망</p>
+<p>"디코더는 인코더를 거꾸로 돌리는 것"이라는 오해가 많다. 두 신경망은 가중치도 다르고 역할도 다른 독립적인 구조다. 인코더는 64차원을 2차원으로 '요약'하고, 디코더는 2차원에서 64차원을 '상상'한다. 같은 방향의 다른 일이다.</p>
+</div>
+<hr />
+<h2 id="p14-2330">P14 오토인코더 — 학습 (23–30분)<a class="headerlink" href="#p14-2330" title="Permanent link">&para;</a></h2>
+<h3 id="2_1">탭 2: 학습 시켜보기<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<h4 id="_13">활동 안내<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p>"탭 2로 넘어가요. '학습 시작' 버튼을 누르면 오토인코더가 학습을 시작해요. 약 30초 걸려요. 손실값이 0.04~0.05 근처까지 내려오면 잘 된 거예요."</p>
+</blockquote>
+<h4 id="_14">기다리는 동안: 짝 토론<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
+<p>학습이 진행되는 30초를 허비하지 않는다. 짝 토론 질문을 던진다.</p>
+<blockquote>
+<p>"기다리는 동안 짝이랑 이야기해봐요. 인코더와 디코더가 왜 <strong>둘 다</strong> 필요할까요? 인코더만 있으면 안 될까요?"</p>
+</blockquote>
+<p>수업에서 자주 나오는 학생들의 대화:</p>
+<p>민지: "그냥 압축만 하면 쓸 수가 없잖아."
+영수: "맞아, 복원해야 새 그림을 만들 수 있으니까."
+민지: "아, 그래서 디코더가 진짜 생성하는 애구나."</p>
+<blockquote>
+<p>"딱 맞아요. <strong>인코더는 이해하는 쪽이고, 디코더가 만들어내는 쪽</strong>이에요. 생성은 디코더가 해요."</p>
+</blockquote>
+<h4 id="bce">BCE 손실 함수 짚기<a class="headerlink" href="#bce" title="Permanent link">&para;</a></h4>
+<p>학습 그래프를 보며 가볍게 언급한다.</p>
+<blockquote>
+<p>"손실 함수 이름이 'BCE'예요. 이진 교차 엔트로피. 1차시에서 본 (예측-정답)²와 같은 역할이에요 — '얼마나 틀렸나'를 계산하는 거죠. 다만 우리 픽셀이 0 아니면 1인 이진 데이터라 BCE가 더 잘 맞아요. 이름만 달라졌을 뿐, 본질은 같아요."</p>
+</blockquote>
+<div class="admonition tip">
+<p class="admonition-title">학습 실패 대처</p>
+<p>가끔 손실이 잘 안 내려오는 경우가 있다. 이때는 "학습 초기화 후 다시 시작"을 권장한다. 손실이 0.1 이상에서 멈춰 있으면 다음 탭에서 잠재 공간이 잘 분리되지 않을 수 있다.</p>
+</div>
+<hr />
+<h2 id="p14-3043">P14 오토인코더 — 잠재 공간 탐험 (30–43분)<a class="headerlink" href="#p14-3043" title="Permanent link">&para;</a></h2>
+<p>4차시에서 가장 감동적인 구간이다. 충분한 시간을 이 탭에 할애한다.</p>
+<h3 id="_15">잠재 공간이란 무엇인가?<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>이 개념을 설명하기 전에 교사가 먼저 직관적인 비유를 하나 준비해두면 좋다.</p>
+<div class="admonition example">
+<p class="admonition-title">비유: 음악의 '분위기 지도'</p>
+<p>음악을 들을 때 우리는 "밝다/어둡다", "빠르다/느리다" 같은 축으로 분류한다. 수많은 노래를 이 두 축으로 지도 위에 펼쳐놓는다고 상상해보자. 비슷한 분위기의 노래들은 지도에서 가까이 모이고, 전혀 다른 노래들은 멀리 떨어진다. 잠재 공간이 바로 그 지도다. 오토인코더는 64픽셀의 그림을 2개 숫자라는 '좌표'로 변환해서, 비슷한 그림들이 지도의 가까운 자리에 놓이게 만든다.</p>
+</div>
+<h3 id="3_1">탭 3: 잠재 공간 탐험<a class="headerlink" href="#3_1" title="Permanent link">&para;</a></h3>
+<h4 id="_16">활동 순서<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h4>
+<ol>
+<li>잠재 공간 평면에 점들을 확인한다 (파란색 = 첫 라벨, 주황색 = 두 번째 라벨)</li>
+<li>두 색깔이 서로 다른 영역에 모여 있는지 확인한다</li>
+<li>파란 점들 한가운데를 클릭해서 어떤 그림이 나오는지 본다</li>
+<li>주황 점들 한가운데를 클릭해서 비교한다</li>
+<li>두 무리 사이 경계 지점을 클릭해서 어떤 그림이 나오는지 탐험한다</li>
+<li>점이 하나도 없는 외곽을 클릭해본다</li>
+</ol>
+<h4 id="_17">교사 멘트 (단계별)<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h4>
+<p><strong>점 분포 확인 단계:</strong></p>
+<blockquote>
+<p>"평면에 점들 보이죠? 파란색과 주황색이 <strong>따로 모여 있나요?</strong> 이게 잠재 공간의 핵심이에요. 모델이 두 카테고리를 다른 '위치'에 매핑했다는 뜻이에요. 분류를 배우지 않았는데도 자연스럽게 분리됐어요."</p>
+</blockquote>
+<p><strong>클릭 탐험 단계:</strong></p>
+<blockquote>
+<p>"이제 어디든 클릭해보세요. 파란 무리 한가운데 → 주황 무리 한가운데 → 그 사이 경계 → 아무 점도 없는 외곽."</p>
+</blockquote>
+<p><strong>경계 탐험 시 반응:</strong></p>
+<blockquote>
+<p>"두 무리 사이에서 클릭했을 때 뭐가 나왔어요? 네모와 동그라미의 중간 느낌? 그게 <strong>보간</strong>이에요. 학습 데이터에 없던 좌표인데도 그럴듯한 그림이 나오죠? 디코더가 '이 좌표라면 이런 그림일 것 같다'고 상상한 거예요."</p>
+</blockquote>
+<p><strong>외곽 탐험 시 반응:</strong></p>
+<blockquote>
+<p>"외곽을 클릭하면? 이상한 그림이 나오죠. 모델이 학습하지 않은 영역이에요. 지도 밖을 나간 거예요. 이 경계가 진짜 생성 AI에서도 중요한 문제예요 — 어디까지 탐험해도 그럴듯할지."</p>
+</blockquote>
+<h4 id="_18">수업 장면 예시<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h4>
+<p>수연: "와, 파란 영역이랑 주황 영역 사이에서 클릭하니까 네모랑 동그라미 중간 모양이 나와요!"</p>
+<p>교사: "<strong>부드러운 변형(smooth interpolation)</strong>이에요. 학습 데이터에 없던 좌표인데도 그럴듯한 그림이 나오죠? 이게 디코더의 힘이에요."</p>
+<p>영수: "그러면 진짜 이미지 생성 AI도 이렇게 작동하는 건가요?"</p>
+<p>교사: "<strong>정확히 그래요.</strong> Stable Diffusion은 잠재 차원이 수만 개고 출력은 수백만 픽셀이지만, 핵심 아이디어는 똑같아요. 잠재 좌표를 디코더에 넣으면 이미지가 나온다."</p>
+<h3 id="_19">잠재 공간 슬라이더 탐험<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>클릭이 어색한 학생들을 위해 슬라이더 방식도 있다.</p>
+<blockquote>
+<p>"z₁, z₂ 슬라이더를 써도 돼요. z₁을 고정하고 z₂만 천천히 밀어보세요. 그림이 어떻게 변하는지 패턴이 보이나요? z₁은 어떤 특성을 담당하고, z₂는 어떤 특성을 담당하는 것 같나요? 추측해봐요."</p>
+</blockquote>
+<p>이 활동은 빠른 학생들에게 특히 좋다. "z₁이 모양의 크기 같다", "z₂가 방향 같다"는 식의 추측이 나오면 잠재 공간이 '의미 있는 좌표계'라는 개념이 자연스럽게 전달된다.</p>
+<div class="admonition tip">
+<p class="admonition-title">클릭 정확도 문제</p>
+<p>모바일이나 터치스크린에서는 클릭 좌표가 정확하지 않을 수 있다. 이 경우 슬라이더 방식을 권장한다. 핵심은 좌표 → 그림 생성 경험이지, 클릭 정확도가 아니다.</p>
+</div>
+<hr />
+<h2 id="4350">마무리 (43–50분)<a class="headerlink" href="#4350" title="Permanent link">&para;</a></h2>
+<h3 id="4_1">4차시 전체 회고<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>"4차시 동안 한 일을 함께 돌아봐요."</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>차시</th>
+<th>핵심 경험</th>
+<th>핵심 개념</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차시</td>
+<td>슬라이더로 뉴런 학습 직접 보기</td>
+<td>가중치, 편향, 활성화, 역전파</td>
+</tr>
+<tr>
+<td>2차시</td>
+<td>데이터로 입시 합격 예측</td>
+<td>분류, 정확도의 함정, 과적합</td>
+</tr>
+<tr>
+<td>3차시</td>
+<td>직접 그린 손글씨로 모델 학습</td>
+<td>다층 신경망, 진짜 데이터셋</td>
+</tr>
+<tr>
+<td>4차시</td>
+<td>잠재 공간에서 새 그림 만들기</td>
+<td>생성 AI 원리, 잠재 공간</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>"한 줄로 정리하면 — <strong>AI는 곱셈, 덧셈, 활성화 함수의 거대한 조합이고, 데이터로 자기 가중치를 조정하는 일</strong>이에요. 그게 전부예요."</p>
+</blockquote>
+<h3 id="ai">생성 AI 큰 그림 연결<a class="headerlink" href="#ai" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>"마지막 임팩트 한 가지. 우리가 만든 모델은 대략 수천 개의 파라미터예요. GPT-4는 1.8조 개. 사람 뇌의 시냅스는 100조 개. <strong>규모는 어마어마하게 차이 나지만, 원리는 똑같아요.</strong>"</p>
+<p>"여러분은 오늘 GPT-4의 1000억 분의 1짜리 모델을 만졌지만, <strong>GPT-4를 이해할 수 있는 사람</strong>이 됐어요. 그게 오늘 수업의 핵심이에요."</p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">분류와 생성은 하나다</p>
+<p>4차시 전체를 관통하는 메시지를 마무리에서 한 번 더 강조한다.</p>
+<p>분류 신경망: <strong>그림 → (인코딩) → 특징 → 라벨</strong><br />
+생성 신경망: <strong>잠재 코드 → (디코딩) → 그림</strong></p>
+<p>오토인코더는 이 두 방향을 하나의 모델에 담아낸다. 인코더는 분류기처럼 특징을 뽑고, 디코더는 생성기처럼 특징에서 그림을 만든다. 원리는 같고, 흐름의 방향만 달라진다.</p>
+</div>
+<h3 id="_20">한 줄 소감 활동<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>"마지막 3분. 짝에게 한 줄로 정리해서 말해봐요. 형식: <strong>'나는 오늘 ___을 알게 됐다.'</strong>"</p>
+</blockquote>
+<p>교사는 다음을 유도하면 좋다.</p>
+<ul>
+<li>"생성 AI를 수식이나 코드 없이도 이해할 수 있다는 것"</li>
+<li>"잠재 공간에서 새 그림이 어떻게 나오는지 눈으로 봤다"</li>
+<li>"분류와 생성이 같은 원리라는 것"</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">학생 소감 예시</p>
+<ul>
+<li>"AI가 신비한 마법이 아니라 곱셈 더하기 함수의 반복이라는 걸 알게 됐다."</li>
+<li>"데이터가 없으면 아무리 좋은 모델도 의미 없다는 걸 알게 됐다."</li>
+<li>"정확도 99%라고 다 좋은 모델이 아니라는 걸 알게 됐다."</li>
+<li>"내가 직접 만든 그림이 진짜 데이터셋이 될 수 있다는 걸 알게 됐다."</li>
+<li>"ChatGPT가 어떻게 작동하는지 큰 그림을 알게 됐다."</li>
+</ul>
+</div>
+<blockquote>
+<p>"수고했어요. 4차시 동안 정말 많은 걸 했어요. 인공지능이 더 이상 무서운 마법이 아니라, <strong>이해하고 만들 수 있는 도구</strong>가 됐죠? 그게 오늘 수업의 가장 큰 성취예요."</p>
+</blockquote>
+<hr />
+<h2 id="qa">❓ 예상 Q&amp;A<a class="headerlink" href="#qa" title="Permanent link">&para;</a></h2>
+<p><strong>Q1. ChatGPT도 이렇게 잠재 공간으로 작동하나요?</strong></p>
+<p>비슷한 원리다. ChatGPT는 텍스트의 잠재 공간을 사용한다. 단어들이 잠재 벡터로 변환되고, 모델은 그 잠재 공간에서 다음에 올 단어의 잠재 벡터를 예측한다. 그걸 다시 단어로 디코딩하는 것이 텍스트 생성이다. 구조는 훨씬 복잡하지만(트랜스포머, 어텐션 메커니즘 등), 핵심 아이디어 — 잠재 표현에서 결과물을 생성한다 — 는 같다.</p>
+<p><strong>Q2. Stable Diffusion은 왜 그림 그리는 데 시간이 오래 걸리나요?</strong></p>
+<p>오토인코더는 잠재 코드 → 디코더 → 그림을 <strong>한 번에</strong> 처리한다. 디퓨전 모델은 다르다. 처음에 완전히 노이즈로 가득 찬 이미지에서 시작해서, 매 단계마다 조금씩 노이즈를 제거하며 그림을 만들어간다. 이 과정을 보통 50~100번 반복한다. 한 단계마다 디코더 비슷한 계산을 수행하니 시간이 많이 걸리는 것이다. 대신 품질은 훨씬 좋다.</p>
+<p><strong>Q3. 잠재 코드가 왜 2차원이에요? 더 많으면 좋지 않나요?</strong></p>
+<p>우리 실습에서 2차원을 선택한 이유는 <strong>시각화</strong>다. x축, y축으로 점을 찍어서 화면에 보여줄 수 있기 때문이다. 실제 생성 AI는 잠재 차원이 수백에서 수만 개다. 차원이 클수록 정보를 더 많이 담을 수 있지만, 무조건 좋은 건 아니다. 차원이 너무 크면 모델이 압축을 제대로 안 하고 픽셀을 그냥 '복사'해버릴 수 있다. 적절한 병목이 핵심이다.</p>
+<p><strong>Q4. 잠재 공간이 왜 부드럽게 연결돼 있나요? 중간값을 클릭했을 때 중간 그림이 나오는 이유가 뭔가요?</strong></p>
+<p>신경망은 가중치의 곱셈과 덧셈이다. 본질적으로 <strong>연속 함수</strong>다. 잠재 코드가 조금 바뀌면 출력도 조금만 바뀐다. 게다가 비슷한 그림들이 학습 과정에서 자연스럽게 가까운 잠재 코드를 갖게 된다. 그래서 두 점 사이를 이동하면 결과물도 부드럽게 변한다. 이 연속성(continuity)이 생성 AI의 가장 강력한 특성 중 하나다.</p>
+<p><strong>Q5. 노이즈를 더 섞으면 매번 다른 그림이 나오나요?</strong></p>
+<p>맞다. 노이즈를 더하면 잠재 코드가 약간씩 달라지고, 디코더가 그에 맞는 다른 그림을 만들어낸다. 그런데 노이즈가 너무 많으면 그냥 잡음 이미지가 된다. 적절한 노이즈 양이 핵심이다. 디퓨전 모델은 이 노이즈를 다루는 기술을 극단적으로 발전시킨 것이다. 노이즈에서 시작해서 조금씩 의미 있는 이미지로 다가가는 과정이 "확산(diffusion)을 역방향으로 돌리는 것"이다.</p>
+<p><strong>Q6. 오토인코더와 VAE(변분 오토인코더)는 어떻게 다른가요?</strong></p>
+<p>기초 수준에서는 굳이 구분하지 않아도 된다. 다만 관심 있는 학생을 위해: 기본 오토인코더는 잠재 공간의 점들이 어떻게 배치될지 강제하지 않는다. VAE는 잠재 공간이 특정한 분포(보통 정규분포)를 따르도록 학습을 제약한다. 그 덕분에 임의의 좌표를 골라도 그럴듯한 그림이 나올 확률이 높아진다. Stable Diffusion의 'Latent'가 바로 이 아이디어에서 나온 것이다.</p>
+<p><strong>Q7. 잠재 차원이 2개인데, 모델이 실제로 어떤 정보를 거기에 담나요?</strong></p>
+<p>모델이 스스로 결정한다. 사람이 "z₁은 크기, z₂는 기울기"라고 지정하지 않는다. 학습 데이터를 보면서 모델이 복원 손실을 최소화하는 방향으로 두 숫자의 의미를 스스로 찾아낸다. 슬라이더를 한 축만 움직이면서 "이 축이 무슨 역할을 하는 것 같은가?"를 추측하는 활동이 바로 이 자율적 표현 학습의 본질을 탐험하는 것이다.</p>
+<hr />
+<h2 id="_21">✅ 평가 체크리스트<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<p>학생 스스로 확인하는 자기 평가표다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>확인 기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>- [ ] P13에서 두 클래스의 평균 이미지를 봤다</td>
+<td>페이지 도달 확인</td>
+</tr>
+<tr>
+<td>- [ ] P13 보간 슬라이더를 움직여 새 그림을 만들었다</td>
+<td>직접 조작</td>
+</tr>
+<tr>
+<td>- [ ] P14 오토인코더 학습을 완료했다 (손실 0.05 이하)</td>
+<td>수치 확인</td>
+</tr>
+<tr>
+<td>- [ ] P14 잠재 공간에서 5번 이상 클릭해봤다</td>
+<td>본인 확인</td>
+</tr>
+<tr>
+<td>- [ ] 두 클래스 경계 지점에서 보간 그림을 봤다</td>
+<td>본인 확인</td>
+</tr>
+<tr>
+<td>- [ ] "분류와 생성이 같은 원리"를 자신의 언어로 짝에게 설명했다</td>
+<td>짝 점검</td>
+</tr>
+<tr>
+<td>- [ ] 한 줄 소감을 짝에게 발화했다</td>
+<td>짝 점검</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_22">⚠️ 오개념 주의 포인트<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h2>
+<h3 id="1-ai-ai">오개념 1: "생성 AI는 분류 AI와 완전히 다른 종류다"<a class="headerlink" href="#1-ai-ai" title="Permanent link">&para;</a></h3>
+<p><strong>왜 생기는가?</strong> ChatGPT와 이미지 분류기는 겉으로 보이는 결과가 너무 다르다. 하나는 글을 쓰고 하나는 라벨을 출력한다.</p>
+<p><strong>올바른 이해:</strong> 둘 다 가중치-편향-활성화 함수로 이루어진 신경망이다. 학습 방식(역전파)도 같다. 다른 것은 <strong>데이터의 종류</strong>와 <strong>흐름의 방향</strong>이다. 오토인코더는 이 두 방향을 하나의 모델에 담아낸다는 점에서 이 개념을 시각적으로 설명하기에 최적이다.</p>
+<p><strong>교사 대응:</strong> "인코더가 분류기처럼 특징을 뽑고, 디코더가 그 특징에서 그림을 만들죠. 원리는 하나예요."</p>
+<h3 id="2_2">오개념 2: "잠재 공간 = 암호 코드, 비밀번호 같은 것"<a class="headerlink" href="#2_2" title="Permanent link">&para;</a></h3>
+<p><strong>왜 생기는가?</strong> "2개 숫자"로 그림을 만든다는 것이 암호화처럼 느껴진다.</p>
+<p><strong>올바른 이해:</strong> 비밀번호는 입력과 암호화된 값 사이에 의미 있는 연속성이 없다. 잠재 공간은 다르다. <strong>비슷한 그림은 비슷한 좌표</strong>를 갖는다. 의미 있는 위상 구조(topological structure)가 있다. 이것이 보간이 가능한 이유다.</p>
+<p><strong>교사 대응:</strong> "잠재 공간은 지도예요. 비밀번호처럼 의미 없는 코드가 아니라, 그림의 특성이 거리로 표현된 좌표계예요."</p>
+<h3 id="3_2">오개념 3: "잠재 차원이 클수록 더 좋은 모델이다"<a class="headerlink" href="#3_2" title="Permanent link">&para;</a></h3>
+<p><strong>왜 생기는가?</strong> 더 많은 정보를 담을수록 좋다는 직관.</p>
+<p><strong>올바른 이해:</strong> 잠재 차원이 너무 크면 모델이 실제로 압축하지 않고 픽셀값을 그대로 전달하는 '복사기'가 될 수 있다. 64픽셀을 64차원 잠재 코드에 담으면 인코더-디코더가 아무 일도 안 해도 복원이 되기 때문이다. 의미 있는 표현 학습은 <strong>적절한 병목</strong>이 있어야 발생한다.</p>
+<p><strong>교사 대응:</strong> "기내용 가방에 짐이 꽉 찬 큰 캐리어와 같은 게 들어있다면? 압축을 안 한 거잖아요. 병목이 있어야 핵심만 남아요."</p>
+<h3 id="4_2">오개념 4: "디코더는 인코더를 거꾸로 실행하는 것이다"<a class="headerlink" href="#4_2" title="Permanent link">&para;</a></h3>
+<p><strong>왜 생기는가?</strong> "압축했다가 복원"이라는 서술이 역방향 수행처럼 들린다.</p>
+<p><strong>올바른 이해:</strong> 인코더와 디코더는 가중치가 완전히 다른 별개의 신경망이다. 인코더는 "64차원 → 2차원으로 요약", 디코더는 "2차원 → 64차원으로 상상". 같은 정보를 다루지만, 일이 다르고 학습도 별도로 일어난다.</p>
+<hr />
+<h2 id="_23">🚀 확장 활동 — 빠른 학생용<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h2>
+<p><strong>활동 1: 잠재 차원 의미 분석</strong></p>
+<p>z₁만 고정하고 z₂를 양 끝까지 움직여보자. z₂가 변할 때 그림이 어떻게 바뀌는지 관찰하고, "이 축이 무엇을 담당하는 것 같은가?"를 추측해 짝과 공유한다. 반대로 z₂를 고정하고 z₁을 움직일 때와 비교한다.</p>
+<p><strong>활동 2: 다른 카테고리 짝으로 재학습</strong></p>
+<p>네모/동그라미 대신 더하기 기호/곱하기 기호처럼 다른 카테고리 쌍으로 학습시켜보자. 잠재 공간의 모양이 어떻게 달라지는가? 두 클래스가 잘 분리되나? 보간했을 때 어떤 중간 그림이 나오는가?</p>
+<p><strong>활동 3: 잠재 공간 한계 탐험</strong></p>
+<p>점이 전혀 없는 외곽 영역을 체계적으로 탐험해보자. 어느 방향으로 갈 때 가장 빨리 "이상한 그림"이 나오는가? 이 경계가 학습 데이터의 분포와 어떤 관계인지 추측해보자.</p>
+<p><strong>활동 4: "생성 AI 원리 설명서" 작성</strong></p>
+<p>오늘 배운 내용을 바탕으로, 초등학생에게 "AI가 그림을 그릴 수 있는 이유"를 설명하는 3문장짜리 글을 써보자. 잠재 공간 비유를 하나 포함해야 한다.</p>
+<hr />
+<h2 id="_24">🤝 보충 활동 — 어려워하는 학생용<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h2>
+<p><strong>P13에서 멈춘 경우:</strong></p>
+<p>보간 슬라이더를 값 0과 값 1의 양 끝에서만 확인한다. 두 평균 이미지가 다르게 생겼다는 것만 확인해도 충분하다. 슬라이더를 움직이지 않아도 OK다.</p>
+<p><strong>P14 탭 3이 어려운 경우:</strong></p>
+<p>클릭 대신 슬라이더만 사용한다. z₁을 0으로 고정하고 z₂만 움직이거나, z₂를 0으로 고정하고 z₁만 움직인다. 핵심은 "숫자 2개가 그림을 결정한다"는 감각을 얻는 것이다.</p>
+<p><strong>오토인코더 구조가 이해되지 않는 경우:</strong></p>
+<p>탭 1의 구조 그림만 집중해서 본다. 종이에 "입력(64개) → 인코더 → 잠재 코드(2개) → 디코더 → 출력(64개)"을 직접 그려본다. 화살표 방향과 숫자만 정확히 이해해도 충분하다.</p>
+<p><strong>전체가 어려운 경우:</strong></p>
+<p>P13 탭 1과 탭 3만 경험한다. "평균이 새 그림을 만들 수 있다"는 것 하나만 가져가도 4차시의 핵심 메시지를 담고 있다.</p>
+<hr />
+<h2 id="4_3">4차시를 마치며 — 교사를 위한 노트<a class="headerlink" href="#4_3" title="Permanent link">&para;</a></h2>
+<p>4차시는 단순한 마무리 차시가 아니다. 1차시에서 뉴런 하나의 학습을 보고 "너무 단순한 것 같다"고 느꼈던 학생들이, 오늘 그 단순한 원리가 ChatGPT와 Stable Diffusion으로 이어진다는 것을 체감하는 순간이다.</p>
+<p>잠재 공간에서 클릭 한 번으로 새 그림이 나오는 그 순간의 학생 반응을 주목하자. "와"라는 짧은 탄성이 나온다면, 그 수업은 성공이다. 코드 한 줄 없이, 수식 한 줄 없이, 신경망 생성 AI의 원리를 눈으로 본 경험이 그 안에 담겨 있다.</p>
+<div class="admonition tip">
+<p class="admonition-title">4차시 운영의 핵심</p>
+<ul>
+<li>P13 보간 슬라이더에서 "첫 번째 생성 경험"의 감동을 충분히 살린다</li>
+<li>P14 학습 30초 동안 짝 토론을 통해 교사 멘트 시간을 확보한다</li>
+<li>잠재 공간 탐험(30–43분)에 가장 긴 시간을 할애한다</li>
+<li>마무리 회고에서 1~4차시 연결을 명확히 짓는다</li>
+<li>한 줄 소감은 반드시 짝에게 말로 발화하게 한다 (쓰는 것보다 말하기가 기억에 남는다)</li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter06/" class="md-footer__link md-footer__link--prev" aria-label="이전: 3차시 — 직접 만들고 큰 모델 체험">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                3차시 — 직접 만들고 큰 모델 체험
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter08/" class="md-footer__link md-footer__link--next" aria-label="다음: 통합 평가 루브릭">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                통합 평가 루브릭
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 석리송 | Generated by Claude Sonnet 4.6 via <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1401 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="코드 한 줄 없이 슬라이더와 그림판으로 신경망을 가르치는 4차시 수업 운영 가이드 (Sonnet 4.6이 작성)">
+      
+      
+        <meta name="author" content="석리송 (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter08/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>운영 팁 모음 - Neural Net Explorer 수업 가이드 — Sonnet 4.6판</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-header__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              운영 팁 모음
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 — 수업 준비
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 — 차시별 상세
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter08/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 — 부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-nav__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — 수업 준비
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — 수업 준비
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의 개요와 학습 성과 목표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사전 준비물 · 환경 안내
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 일람표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — 차시별 상세
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — 차시별 상세
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1차시 — 단일 뉴런 + 학습 원리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2차시 — 분류, 데이터, 평가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3차시 — 직접 만들고 큰 모델 체험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 — 생성 모델, 마무리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — 부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — 부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    통합 평가 루브릭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    운영 팁 모음
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    운영 팁 모음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 시간 관리
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 기술 트러블슈팅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 학생 동기 부여
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 차시 간 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚖️ 윤리·안전
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🌐 학교 외 활용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 마치며
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 시간 관리
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 기술 트러블슈팅
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💡 학생 동기 부여
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 차시 간 연결
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚖️ 윤리·안전
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🌐 학교 외 활용
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏁 마치며
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../chapter08/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 3 — 부록
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">운영 팁 모음<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>이 챕터는 수업 현장에서 마주치는 실제 상황들을 위한 실용 노하우 모음입니다. 교안을 완벽하게 준비했어도 예상치 못한 일은 늘 생깁니다. 여기서 소개하는 팁들은 "그때 이걸 알았더라면" 하는 현장 경험에서 나왔습니다.</p>
+</blockquote>
+<hr />
+<h2 id="_2">⏱️ 시간 관리<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<p>50분이라는 제한된 시간 안에 모든 페이즈를 소화하려는 욕심은 내려놓는 것이 먼저입니다. 수업의 목적은 완주가 아니라 <strong>핵심 개념의 체감</strong>이니까요.</p>
+<div class="admonition tip">
+<p class="admonition-title">속도 차이를 강점으로 전환하기</p>
+<p>학생마다 탐색 속도가 다릅니다. 빠른 학생이 남는 시간에 멍하니 기다리지 않도록, <strong>확장 활동 카드</strong>를 미리 출력해 책상 한켠에 비치해 두세요. "다 끝났으면 이걸 해봐" 한 마디면 충분합니다.</p>
+</div>
+<p>짝 활동 중 한쪽 학생이 너무 빠르게 진행할 때는 <strong>"가르쳐주는 역할"</strong> 로 전환시키는 것이 효과적입니다. 가르치면서 배운다는 원리가 여기서도 빛을 발합니다. 가르치는 학생도 더 깊이 이해하게 되고, 느린 학생은 또래 언어로 설명을 들을 수 있어 이중으로 이득입니다.</p>
+<p><strong>차시별 시간 배분 체크리스트:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 도입(전시 연결 포함): 5분 이내</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 주요 페이즈 체험: 30~35분</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 짝 토론 또는 전체 정리: 8~10분</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 마무리 및 다음 차시 예고: 3~5분</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">P11~P12 학습 대기 시간 활용법</p>
+<p>P11~P12의 학습 애니메이션(10~30초)이 진행되는 동안 학생들이 화면만 멍하니 보지 않도록, <strong>"지금 컴퓨터가 뭘 하고 있는 것 같아?"</strong> 라고 물어보세요. 짝과 30초 토론이 자연스럽게 시작됩니다. 이 작은 틈새 시간이 쌓이면 수업 밀도가 확 달라집니다.</p>
+</div>
+<hr />
+<h2 id="_3">🔧 기술 트러블슈팅<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>기술 문제로 수업 흐름이 끊기는 상황은 반드시 옵니다. 당황하지 않으려면 미리 알아두는 것이 최선입니다.</p>
+<table>
+<thead>
+<tr>
+<th>증상</th>
+<th>즉각 대처법</th>
+<th>예방·근본 해결</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>페이지가 아예 안 열림</td>
+<td>모바일 핫스팟으로 대체 접속 시도</td>
+<td>학교 IT 담당자에게 <code>vercel.app</code> 도메인 화이트리스트 요청</td>
+</tr>
+<tr>
+<td>P11/P12에서 데이터 로딩 멈춤</td>
+<td>새로고침 1회 (50KB 파일 다운로드 필요)</td>
+<td>수업 전 교사 PC로 미리 접속해 캐시 워밍업</td>
+</tr>
+<tr>
+<td>학습 진행이 매우 느림</td>
+<td>옆 친구 화면 같이 보도록 안내</td>
+<td>구형 노트북 수업 시 탭을 최소화하도록 안내</td>
+</tr>
+<tr>
+<td>갤러리 공유 후 503 에러</td>
+<td>"오늘은 저장 기능 대신 스크린샷"으로 대체</td>
+<td>Vercel 환경변수 <code>GITHUB_TOKEN</code> 설정 확인</td>
+</tr>
+<tr>
+<td>다크 모드에서 글씨 안 보임</td>
+<td>우상단 ☀️ / 🌙 토글로 라이트 모드 전환</td>
+<td>수업 시작 전 라이트 모드 기본 안내</td>
+</tr>
+<tr>
+<td>학교 방화벽으로 전체 차단</td>
+<td>교사 화면 미러링(TV)으로 시연 진행</td>
+<td>사전에 IT팀과 협의, 또는 로컬 빌드 준비</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">사전 점검은 필수</p>
+<p>수업 당일이 아니라 <strong>전날 동일한 학교 네트워크</strong>로 접속 테스트를 해두세요. 가정 와이파이에서는 잘 되던 것이 학교 망에서 막히는 경우가 의외로 많습니다.</p>
+</div>
+<hr />
+<h2 id="_4">💡 학생 동기 부여<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<p>신경망이라는 단어만 들어도 "나는 문과라서…", "수학 못하는데…" 하고 미리 포기하는 학생이 반드시 있습니다. 이 수업의 가장 강력한 무기는 <strong>직접 만져보기 전에는 아무도 어렵다고 판단 못 한다</strong>는 점입니다.</p>
+<div class="admonition note">
+<p class="admonition-title">첫 5분이 전체 수업의 분위기를 결정합니다</p>
+<p>P1에서 처음으로 슬라이더를 움직여 직선이 변하는 것을 본 순간, 학생들 얼굴이 달라집니다. 이 첫 성공 경험에 <strong>큰 박수와 "잘했어요!"</strong> 를 아끼지 마세요. 어색해 보여도 분위기 형성에 결정적 역할을 합니다.</p>
+</div>
+<p><strong>동기 부여 기술 목록:</strong></p>
+<ul>
+<li>🎉 <strong>첫 페이즈 통과 시</strong> 교사가 먼저 박수를 치며 "첫 번째 신경망 실험 성공!"을 선언</li>
+<li>🏆 <strong>정확도 100%</strong> 를 달성한 학생이 나오면 "와우 모먼트" 선언 — 학급 전체에 공유</li>
+<li>📋 <strong>갤러리 공유 명단</strong>을 칠판 한켠에 적어두기 (본인 동의 필수)</li>
+<li>💬 <strong>한 줄 소감</strong> 포스트잇을 수업 말미에 걷어 다음 수업 도입부에 인용 ("지난 시간에 ○○이가 이렇게 썼어요…")</li>
+</ul>
+<div class="admonition example">
+<p class="admonition-title">\"나도 할 수 있다\" 를 만드는 멘트</p>
+<p>페이즈 중간에 막히는 학생에게는 "이 버튼 하나만 눌러봐, 뭔가 달라지는지 봐봐"처럼 <strong>다음 한 걸음</strong>만 제시하세요. 정답을 알려주는 대신 발견의 순간을 학생이 직접 경험하게 하는 것이 핵심입니다.</p>
+</div>
+<hr />
+<h2 id="_5">🔗 차시 간 연결<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<p>4차시가 따로따로 느껴지면 학생은 "오늘도 뭔가 했는데 뭔지 모르겠다"는 인상을 갖고 끝납니다. 차시 첫 3분의 연결 멘트가 이 문제를 해결합니다.</p>
+<p><strong>차시 전환 멘트 예시:</strong></p>
+<table>
+<thead>
+<tr>
+<th>전환</th>
+<th>연결 멘트</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1차시 → 2차시</td>
+<td>"지난 시간에 손으로 직접 슬라이더를 조정했죠? 오늘은 컴퓨터가 그 일을 스스로 해내는 걸 볼 거예요. 그리고 진짜 문제에 적용해봅니다."</td>
+</tr>
+<tr>
+<td>2차시 → 3차시</td>
+<td>"데이터가 많을수록 모델이 똑똑해진다는 걸 봤죠? 오늘은 여러분이 직접 그 데이터를 만들어봅니다. 여러분 손글씨가 AI 선생님이 되는 거예요."</td>
+</tr>
+<tr>
+<td>3차시 → 4차시</td>
+<td>"지금까지는 입력을 넣으면 라벨을 맞히는 분류를 했어요. 오늘은 완전히 반대 방향 — 코드 없이 그림을 만들어냅니다. 상상해봐요, AI가 그림을 그린다면?"</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">이전 차시 결과물 활용하기</p>
+<p>3차시에 학생들이 직접 그린 손글씨 데이터, 4차시에 공유한 갤러리 이미지를 다음 수업 도입부에 보여주면 <strong>"우리가 만든 것"</strong> 이라는 주인의식이 생깁니다. 미리 스크린샷을 찍어두세요.</p>
+</div>
+<hr />
+<h2 id="_6">⚖️ 윤리·안전<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>AI 수업에서 윤리를 별도 세션으로 분리하면 "설교 시간"처럼 느껴질 수 있습니다. 각 페이즈 안에 자연스럽게 녹여내는 것이 더 효과적입니다.</p>
+<div class="admonition warning">
+<p class="admonition-title">P7 SNS 합불 카드 — 스트레스 예방</p>
+<p>학생이 본인 이름이나 실제 점수로 입력했다가 "불합격" 결과가 나오면 예상보다 강하게 반응하는 경우가 있습니다. 활동 전에 반드시 이렇게 안내하세요:</p>
+<blockquote>
+<p>"이 모델은 여러분이 방금 몇 분 만에 만든 겁니다. 실제 대입 결과와는 아무 관계없어요. 지금 '불합격'이 떠도 웃어넘기면 됩니다. 진짜 AI도 틀립니다!"</p>
+</blockquote>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">P9 의료 시나리오 — AI 만능주의 경계</p>
+<p>의료 진단 토론에서 일부 학생이 "AI가 의사보다 낫겠네요"라고 말할 수 있습니다. 이때 바로 잡아주세요:</p>
+<blockquote>
+<p>"AI는 패턴을 찾는 도구예요. 환자의 감정을 읽고, 가족 상황을 고려하고, 최종 책임을 지는 건 여전히 사람의 몫입니다."</p>
+</blockquote>
+</div>
+<p><strong>윤리 체크리스트:</strong></p>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 갤러리 공유 시 닉네임에 실명·학번을 쓰지 않도록 사전 안내</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 학생이 만든 손글씨 데이터가 공개 데이터셋으로 재활용될 수 있음을 설명</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> AI 예측이 틀릴 수 있다는 사실을 실험으로 직접 확인하도록 유도</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> "AI가 결정한다" 대신 "AI가 제안한다"는 언어 습관 형성</li>
+</ul>
+<hr />
+<h2 id="_7">🌐 학교 외 활용<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<p>이 수업은 정규 수업뿐 아니라 다양한 맥락에서 유연하게 활용할 수 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>맥락</th>
+<th>추천 구성</th>
+<th>소요 시간</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>🎓 AI/코딩 동아리</td>
+<td>P1~P14 전체를 워크숍 형식으로 진행</td>
+<td>7~8시간 (페이즈당 30분 페이스)</td>
+</tr>
+<tr>
+<td>🔍 진로 상담 (AI·데이터 관심 학생)</td>
+<td>P1~P5만 압축 시연 + 진로 연결 대화</td>
+<td>30~40분</td>
+</tr>
+<tr>
+<td>👨‍👩‍👧 학부모 공개수업</td>
+<td>P1~P5 시연 + 학부모 직접 체험</td>
+<td>30분 (인터랙티브 임팩트 높음)</td>
+</tr>
+<tr>
+<td>👩‍🏫 교사 연수·교내 공유</td>
+<td>가이드 그대로 4차시 시연 후 토의</td>
+<td>4×50분</td>
+</tr>
+<tr>
+<td>📱 방과후 자기주도 학습</td>
+<td>링크 공유 후 개인 탐색</td>
+<td>자유</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition example">
+<p class="admonition-title">동아리 워크숍 운영 팁</p>
+<p>동아리 학생은 정규 수업보다 탐구 욕구가 강합니다. 각 페이즈 후 <strong>"이 원리를 실생활에서 찾아봐"</strong> 라는 발산 질문을 던지면 훨씬 깊은 토론이 이어집니다. P13(VAE)을 마친 후 "넷플릭스 추천 알고리즘도 이런 거 아닐까?"라고 물으면 30분이 금방 갑니다.</p>
+</div>
+<div class="admonition tip">
+<p class="admonition-title">학부모 공개수업 준비</p>
+<p>학부모는 처음에 "신경망"이라는 단어에 겁을 먹습니다. "슬라이더 하나 움직이면 직선이 달라지는 게임입니다"라고 소개하면 부담 없이 참여합니다. 학부모가 직접 슬라이더를 움직이는 순간부터 분위기가 완전히 달라집니다.</p>
+</div>
+<hr />
+<h2 id="_8">🏁 마치며<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<p>4차시 수업이 끝났을 때, 학생들이 거창한 공식이나 파이썬 코드를 외운 것이 아니라 딱 하나를 느꼈으면 좋겠습니다.</p>
+<blockquote>
+<p><strong>"AI는 마법이 아니다. 곱셈과 덧셈의 거대한 조합이고, 나도 만들어볼 수 있다."</strong></p>
+</blockquote>
+<p>그 느낌 하나가 AI 시대를 살아갈 학생에게 두려움 대신 호기심을, 소비 대신 창조의 태도를 심어줍니다.</p>
+<p>이 가이드는 완벽한 매뉴얼이 아닙니다. 선생님이 학교 상황과 학생들에 맞게 조금씩 바꾸면서, 그 과정에서 새로운 노하우가 생겨난다면 그것이 가장 좋은 결말입니다.</p>
+<p>수업하시느라 고생 많으셨습니다. 다음 해엔 더 잘하실 겁니다. 😊</p>
+<div class="admonition note">
+<p class="admonition-title">문의 및 개선 제안</p>
+<p>수업에서 발견한 버그, 더 좋은 멘트 예시, 새로운 활용 사례가 있다면 GitHub Issues로 공유해주세요.
+👉 https://github.com/greatsong/neural-explorer/issues</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter08/" class="md-footer__link md-footer__link--prev" aria-label="이전: 통합 평가 루브릭">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                통합 평가 루브릭
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 석리송 | Generated by Claude Sonnet 4.6 via <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>

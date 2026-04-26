@@ -1,0 +1,2329 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="코드 한 줄 없이 슬라이더와 그림판으로 신경망을 가르치는 4차시 수업 운영 가이드 (Sonnet 4.6이 작성)">
+      
+      
+        <meta name="author" content="석리송 (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter04/">
+      
+      
+        <link rel="next" href="../chapter06/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>2차시 — 분류, 데이터, 평가 - Neural Net Explorer 수업 가이드 — Sonnet 4.6판</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-header__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2차시 — 분류, 데이터, 평가
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="orange"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 — 수업 준비
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter04/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 — 차시별 상세
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter08/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 3 — 부록
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" class="md-nav__button md-logo" aria-label="Neural Net Explorer 수업 가이드 — Sonnet 4.6판" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Neural Net Explorer 수업 가이드 — Sonnet 4.6판
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 — 수업 준비
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 — 수업 준비
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    강의 개요와 학습 성과 목표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사전 준비물 · 환경 안내
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 일람표
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 — 차시별 상세
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 — 차시별 상세
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1차시 — 단일 뉴런 + 학습 원리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2차시 — 분류, 데이터, 평가
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2차시 — 분류, 데이터, 평가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        들어가며 — 1차시에서 오늘로
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 50분 타임라인
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도입 (00–05분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="도입 (00–05분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1차시 회고 질문
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p6-0522" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6 — 입시 합격 예측 (05–22분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P6 — 입시 합격 예측 (05–22분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 설명
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ① 시나리오 선택
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-1-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ② 탭 1 — 상황과 데이터 (관찰 5분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-2-810" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ③ 탭 2 — 가중치 조정 (목표: 8/10 이상)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ④ 탭 3 — 시험 데이터로 평가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p7-2230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7 — 데이터 추가 후 재학습 (22–30분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P7 — 데이터 추가 후 재학습 (22–30분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        데이터가 4배로 늘면
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        가상 인물 합불 예측 — SNS 통지서
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p8-3037" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P8 — 정확도 (30–37분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P8 — 정확도 (30–37분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        혼동 행렬 읽기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        외우는 팁
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정확도 공식 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p9-3747" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P9 — 평가의 함정 (37–47분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P9 — 평가의 함정 (37–47분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        충격 질문으로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        두 가지 시나리오
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정밀도와 재현율
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        임계값 슬라이더 — 시소 체험
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        코로나 vs. 암 — 어느 쪽이 더 중요할까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4750" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리 (47–50분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리 (47–50분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심어 전달 게임
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 예상 Q&amp;A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 평가 체크리스트
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 오개념 주의 포인트
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 오개념 주의 포인트">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 1 — "학습 정확도가 높으면 좋은 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 2 — "데이터가 많을수록 무조건 좋다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 3 — "정밀도와 재현율을 동시에 올릴 수 있다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 4 — "정확도가 낮으면 나쁜 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 확장 활동 (빠른 학생용)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 보충 활동 (어려워하는 학생용)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3차시 — 직접 만들고 큰 모델 체험
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4차시 — 생성 모델, 마무리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 3 — 부록
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 3 — 부록
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    통합 평가 루브릭
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    운영 팁 모음
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        들어가며 — 1차시에서 오늘로
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 학습 목표
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 50분 타임라인
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#0005" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        도입 (00–05분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="도입 (00–05분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1차시 회고 질문
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p6-0522" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P6 — 입시 합격 예측 (05–22분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P6 — 입시 합격 예측 (05–22분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 설명
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ① 시나리오 선택
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-1-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ② 탭 1 — 상황과 데이터 (관찰 5분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-2-810" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ③ 탭 2 — 가중치 조정 (목표: 8/10 이상)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ④ 탭 3 — 시험 데이터로 평가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p7-2230" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P7 — 데이터 추가 후 재학습 (22–30분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P7 — 데이터 추가 후 재학습 (22–30분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        데이터가 4배로 늘면
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        가상 인물 합불 예측 — SNS 통지서
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p8-3037" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P8 — 정확도 (30–37분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P8 — 정확도 (30–37분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        혼동 행렬 읽기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        외우는 팁
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정확도 공식 확인
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#p9-3747" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        P9 — 평가의 함정 (37–47분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="P9 — 평가의 함정 (37–47분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        충격 질문으로 시작
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        두 가지 시나리오
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정밀도와 재현율
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        임계값 슬라이더 — 시소 체험
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        코로나 vs. 암 — 어느 쪽이 더 중요할까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4750" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정리 (47–50분)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="정리 (47–50분)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심어 전달 게임
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#qa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ❓ 예상 Q&amp;A
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✅ 평가 체크리스트
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⚠️ 오개념 주의 포인트
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⚠️ 오개념 주의 포인트">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 1 — "학습 정확도가 높으면 좋은 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 2 — "데이터가 많을수록 무조건 좋다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 3 — "정밀도와 재현율을 동시에 올릴 수 있다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        오개념 4 — "정확도가 낮으면 나쁜 모델이다"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 확장 활동 (빠른 학생용)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🤝 보충 활동 (어려워하는 학생용)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../chapter04/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 2 — 차시별 상세
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="2">2차시 — 분류, 데이터, 평가<a class="headerlink" href="#2" title="Permanent link">&para;</a></h1>
+<h2 id="1">들어가며 — 1차시에서 오늘로<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<p>1차시가 끝날 무렵, 학생들은 "뉴런 하나가 가중치를 스스로 조정하면서 정답에 가까워진다"는 감각을 손으로 익혔습니다. 경사하강법의 직관, 그러니까 <strong>오차를 줄이는 방향으로 한 발씩 내딛는 뉴런의 이미지</strong>가 머릿속에 남아 있을 겁니다.</p>
+<p>오늘은 그 뉴런을 <strong>진짜 문제</strong>에 투입합니다. 대학 입시 합격 예측이라는 친숙한 맥락 속에서 학생들은 직접 가중치를 골라 합격자를 분류하고, 데이터를 더 모으면 어떤 일이 생기는지 목격합니다. 그리고 수업 후반부에는 조용히 충격적인 질문 하나를 던집니다.</p>
+<blockquote>
+<p>"정확도 98%짜리 코로나 진단 모델이 있어요. 그런데 이 모델은 환자를 단 한 명도 잡지 못해요. 어떻게 그게 가능할까요?"</p>
+</blockquote>
+<p>이 질문 하나가 오늘 수업의 핵심입니다.</p>
+<hr />
+<h2 id="_1">🎯 학습 목표<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 단일 뉴런으로 다차원 입력(수능 점수, 내신 등급 등)의 합격/불합격을 분류할 수 있음을 이해한다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 학습 데이터와 시험 데이터의 차이, 즉 <strong>일반화</strong>의 개념을 직접 관찰한다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 데이터 양이 늘면 모델의 일반화 성능이 어떻게 달라지는지 체험한다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 혼동 행렬(TP / FP / TN / FN)의 네 칸을 읽고 설명할 수 있다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> "정확도가 높다 = 좋은 모델"이라는 오개념을 코로나·암 시나리오로 스스로 깨뜨린다</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> 정밀도와 재현율의 트레이드오프를 임계값 슬라이더로 체험하고 말로 설명한다</li>
+</ul>
+<hr />
+<h2 id="50">⏱️ 50분 타임라인<a class="headerlink" href="#50" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>시간</th>
+<th>구간</th>
+<th>핵심 활동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00–05분</td>
+<td>도입</td>
+<td>1차시 회고 + 오늘 미리보기</td>
+</tr>
+<tr>
+<td>05–22분</td>
+<td>P6 입시 합격 예측</td>
+<td>시나리오 선택 → 데이터 관찰 → 가중치 조정 → 시험 정확도 확인</td>
+</tr>
+<tr>
+<td>22–30분</td>
+<td>P7 데이터 추가 후 재학습</td>
+<td>10명→40명 비교, 일반화 성능 상승 체험</td>
+</tr>
+<tr>
+<td>30–37분</td>
+<td>P8 정확도</td>
+<td>혼동 행렬 작성, TP/FP/TN/FN 정의</td>
+</tr>
+<tr>
+<td>37–47분</td>
+<td>P9 평가의 함정</td>
+<td>코로나·암 시나리오, 정밀도/재현율, 임계값 슬라이더</td>
+</tr>
+<tr>
+<td>47–50분</td>
+<td>정리</td>
+<td>짝 토론 + 핵심어 3개 확인</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="0005">도입 (00–05분)<a class="headerlink" href="#0005" title="Permanent link">&para;</a></h2>
+<h3 id="1_1">1차시 회고 질문<a class="headerlink" href="#1_1" title="Permanent link">&para;</a></h3>
+<p>교사가 먼저 칠판이나 화면에 한 줄을 씁니다.</p>
+<blockquote>
+<p><strong>"뉴런은 어떻게 학습하나요?"</strong></p>
+</blockquote>
+<p>30초 조용히 생각하게 한 뒤 두세 명에게 발표를 받습니다. 학생들이 "오차를 줄이는 방향으로 가중치를 바꾼다", "기울기를 따라 내려간다" 같은 말을 꺼내면 충분합니다. 정밀한 용어보다 <strong>이미지를 살리는 것</strong>이 목표입니다.</p>
+<blockquote>
+<p>선생님: "맞아요. 지난 시간 뉴런은 '오차 비탈'을 내려가면서 가중치를 찾았죠. 오늘은 그 가중치를 우리가 직접 고릅니다. 그리고 우리가 고른 가중치로 <strong>대학 합격 여부를 예측</strong>해 볼 거예요."</p>
+<p>선생님: "그런데 오늘 수업 막바지에 정말 이상한 걸 보게 됩니다. 정확도가 98%인데 쓸모없는 모델. 어떻게 그게 가능한지, 오늘 끝나고 나면 여러분이 설명할 수 있게 됩니다."</p>
+</blockquote>
+<hr />
+<h2 id="p6-0522">P6 — 입시 합격 예측 (05–22분)<a class="headerlink" href="#p6-0522" title="Permanent link">&para;</a></h2>
+<h3 id="_2">배경 설명<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>실제 대학들은 합격 기준을 대외 공개하지 않습니다. 하지만 합격자·불합격자 데이터가 쌓이면 그 기준을 <strong>거꾸로 추정</strong>할 수 있습니다. 이게 머신러닝의 본질입니다. 숨겨진 규칙을 데이터로부터 찾는 일.</p>
+<p>P6은 그 과정을 학생들이 손으로 직접 해봅니다. 슬라이더가 학습 알고리즘의 역할을 대신하는 것입니다.</p>
+<h3 id="1_2">① 시나리오 선택<a class="headerlink" href="#1_2" title="Permanent link">&para;</a></h3>
+<p>학생은 두 가지 중 하나를 선택합니다.</p>
+<table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>주요 변수</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>정시 (수능 위주)</strong></td>
+<td>국어, 수학, 영어, 탐구 등급</td>
+</tr>
+<tr>
+<td><strong>학종 (서류 위주)</strong></td>
+<td>내신, 비교과, 수상, 면접</td>
+</tr>
+</tbody>
+</table>
+<p>구조는 동일하지만 변수 이름이 다릅니다. 짝끼리 서로 다른 시나리오를 고르면 나중에 비교 토론거리가 생깁니다.</p>
+<div class="admonition tip">
+<p class="admonition-title">짝 활동 제안</p>
+<p>두 사람 중 한 명은 정시, 한 명은 학종을 선택하도록 안내하세요. 수업 마지막에 "어느 쪽 가중치를 찾기가 더 쉬웠나?"를 물으면 패턴 구조에 대한 자연스러운 토론이 열립니다.</p>
+</div>
+<h3 id="2-1-5">② 탭 1 — 상황과 데이터 (관찰 5분)<a class="headerlink" href="#2-1-5" title="Permanent link">&para;</a></h3>
+<p>학생 10명의 점수와 합격 여부가 표로 제시됩니다. 슬라이더는 아직 건드리지 않습니다.</p>
+<blockquote>
+<p>선생님: "② 탭은 나중에 갑니다. 지금은 ① 탭만. 슬라이더 절대 건드리지 말고, 표를 5분 관찰하세요. 합격자들은 어떤 항목이 높은지, 패턴이 보이나요?"</p>
+</blockquote>
+<p><strong>예상 학생 반응:</strong></p>
+<blockquote>
+<p>영수: "합격자는 국어·수학이 다 8점 넘는데요?"
+민지: "근데 영어는 합격자랑 불합격자가 비슷해요."
+선생님: (지나가며) "좋은 관찰이에요. 그러면 영어 가중치는 크게 설정해야 할까요, 작게 설정해야 할까요?"
+영수: "작을 것 같아요!"</p>
+</blockquote>
+<p>이 짧은 교환이 핵심입니다. 학생들은 스스로 <strong>피처 중요도(feature importance)</strong>를 추론하고 있습니다. 이름은 몰라도 됩니다.</p>
+<h3 id="3-2-810">③ 탭 2 — 가중치 조정 (목표: 8/10 이상)<a class="headerlink" href="#3-2-810" title="Permanent link">&para;</a></h3>
+<p>슬라이더 4개와 합격 컷 슬라이더로 가중치를 조정합니다. 학생 카드의 색이 실시간으로 초록(합격 예측) / 빨강(불합격 예측)으로 바뀝니다.</p>
+<blockquote>
+<p>선생님: "② 탭으로 가세요. 8/10 이상 맞히면 통과입니다. 단, 힌트 하나. 모든 항목을 똑같이 0.25로 두면 잘 안 풀려요. 왜냐면 데이터에서 본 것처럼 <strong>항목마다 중요도가 다르거든요.</strong> 그 단서를 써야 합니다."</p>
+</blockquote>
+<div class="admonition note">
+<p class="admonition-title">교사 순회 포인트</p>
+<p>슬라이더를 아무렇게나 움직이는 학생에게는 "아까 관찰한 데이터로 돌아가보자"고 유도하세요. 데이터 → 가설 → 조정의 흐름을 체험시키는 것이 이 탭의 목적입니다. 정답이 아니라 <strong>과정</strong>이 중요합니다.</p>
+</div>
+<h3 id="4-3">④ 탭 3 — 시험 데이터로 평가<a class="headerlink" href="#4-3" title="Permanent link">&para;</a></h3>
+<p>학습에 쓰지 않은 새 학생 20명에게 방금 찾은 가중치를 적용합니다.</p>
+<blockquote>
+<p>선생님: "③ 탭. 학습 데이터 10명에서 8/10이었던 분, 새 학생 20명엔 몇 명 맞혔어요?"</p>
+</blockquote>
+<p>학생들이 확인하면 종종 정확도가 뚝 떨어집니다. 65–75% 수준이 흔합니다.</p>
+<blockquote>
+<p>선생님: "정확도가 떨어지는 사람 있죠? 이게 <strong>일반화 부족</strong> 문제예요. 10명에서만 잘 맞추는 가중치를 찾은 거예요. 진짜 패턴은 더 많은 데이터가 있어야 보여요. 그 이야기는 지금 바로 다음 페이즈에서 합니다."</p>
+</blockquote>
+<hr />
+<h2 id="p7-2230">P7 — 데이터 추가 후 재학습 (22–30분)<a class="headerlink" href="#p7-2230" title="Permanent link">&para;</a></h2>
+<h3 id="4">데이터가 4배로 늘면<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>P6에서 찾은 가중치를 그대로 가지고 P7으로 넘어갑니다. 학습 데이터가 10명에서 40명으로 확장되었습니다.</p>
+<blockquote>
+<p>선생님: "30명 새 데이터를 더 모았어요. 페이즈 7로 가세요. <strong>같은 슬라이더</strong>로 다시 미세 조정해보세요. 시험 정확도가 어떻게 달라지는지 비교표가 자동으로 채워집니다."</p>
+</blockquote>
+<p><strong>예상 학생 반응:</strong></p>
+<blockquote>
+<p>수연: "어! 시험 정확도가 65에서 90으로 올라갔어요!"
+선생님: "같은 사람이, 같은 슬라이더로 했는데. 달라진 건 데이터 양뿐이에요. <strong>머신러닝이 데이터를 갈구하는 이유</strong>가 바로 이겁니다."</p>
+</blockquote>
+<p>이 장면이 P7의 핵심 메시지입니다. 알고리즘이 바뀐 게 아닙니다. 데이터가 바뀐 겁니다.</p>
+<div class="admonition example">
+<p class="admonition-title">판서 포인트</p>
+<p>칠판에 두 줄만 적어두면 강렬합니다.</p>
+<ul>
+<li>10명 학습 → 시험 정확도 ?%</li>
+<li>40명 학습 → 시험 정확도 ?%</li>
+</ul>
+<p>학생들이 숫자를 채우면서 직접 확인하도록 하세요.</p>
+</div>
+<h3 id="sns">가상 인물 합불 예측 — SNS 통지서<a class="headerlink" href="#sns" title="Permanent link">&para;</a></h3>
+<p>P7의 세 번째 탭에서는 가상 인물에 점수를 넣거나 자기 점수를 직접 입력해볼 수 있습니다. 결과가 SNS 합격 통지서 형식으로 출력됩니다.</p>
+<blockquote>
+<p>선생님: "자기 점수 넣어봐도 돼요. SNS 카드 형식으로 나와요. 합격? 예비? 불합격?"</p>
+</blockquote>
+<p>학생들이 즐거워하는 순간입니다. 10~20초 즐기게 두다가, 카드 아래 작은 글씨로 주의를 옮깁니다.</p>
+<blockquote>
+<p>선생님: "재밌지만, 카드 아래 작은 글씨 봐요. '이 모델은 수치 데이터만 보고 판단합니다.' AI는 강력하지만 자기소개서, 면접, 담임 추천서 같은 정성 정보를 볼 수 없어요. <strong>모델의 한계</strong>를 아는 게 기술을 잘 쓰는 첫걸음이에요."</p>
+</blockquote>
+<hr />
+<h2 id="p8-3037">P8 — 정확도 (30–37분)<a class="headerlink" href="#p8-3037" title="Permanent link">&para;</a></h2>
+<h3 id="_3">혼동 행렬 읽기<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>P7 모델의 예측 결과를 혼동 행렬(Confusion Matrix)로 펼쳐봅니다.</p>
+<blockquote>
+<p>선생님: "정확도가 90%예요. 좋은 거죠? 그런데 90%가 <strong>어떤 90%</strong>인지 봐야 돼요. 페이즈 8에서 혼동 행렬을 그려봅시다."</p>
+</blockquote>
+<p>혼동 행렬은 2×2 표입니다.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>예측: 합격</strong></th>
+<th><strong>예측: 불합격</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>실제: 합격</strong></td>
+<td>TP (진짜 합격 → 합격)</td>
+<td>FN (진짜 합격 → 불합격)</td>
+</tr>
+<tr>
+<td><strong>실제: 불합격</strong></td>
+<td>FP (진짜 불합격 → 합격)</td>
+<td>TN (진짜 불합격 → 불합격)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>선생님: "TP는 진짜 합격을 합격이라고 맞힌 것, FP는 불합격인데 합격이라고 틀린 것, TN은 진짜 불합격을 불합격이라고 맞힌 것, FN은 합격인데 불합격이라고 틀린 것. 짝이랑 한 칸씩 짚어보면서 외워봐요. 30초."</p>
+</blockquote>
+<h3 id="_4">외우는 팁<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="admonition tip">
+<p class="admonition-title">P/N과 T/F를 분리해서 기억하는 법</p>
+<ul>
+<li><strong>P / N</strong> = 모델이 뭐라고 <strong>예측</strong>했나 (Positive=합격 / Negative=불합격)</li>
+<li><strong>T / F</strong> = 그 예측이 <strong>맞았나</strong> (True=맞음 / False=틀림)</li>
+</ul>
+<p>그러면 <strong>FP</strong>는 "합격(P)이라고 했는데 틀렸다(F)" = 불합격인데 합격이라고 한 것.</p>
+<p>영어 의미에서 출발하면 암기 없이 읽힙니다.</p>
+</div>
+<h3 id="_5">정확도 공식 확인<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>정확도 = (TP + TN) / 전체</p>
+<blockquote>
+<p>선생님: "정확도는 전체 예측 중 맞힌 비율이에요. 90%면 20명 중 18명 맞힌 거죠. 그런데 이게 항상 충분한 정보일까요? 다음 페이즈에서 깜짝 놀랄 반례를 봅니다."</p>
+</blockquote>
+<hr />
+<h2 id="p9-3747">P9 — 평가의 함정 (37–47분)<a class="headerlink" href="#p9-3747" title="Permanent link">&para;</a></h2>
+<h3 id="_6">충격 질문으로 시작<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>선생님: "충격적인 데이터 보여줄게요. 페이즈 9. 코로나 진단 시나리오. 1000명 검진, 진짜 양성은 20명. 만약 모델이 <strong>'무조건 음성'</strong> 이라고만 출력해도 정확도가 몇 퍼센트일까요?"</p>
+</blockquote>
+<p>잠깐 기다립니다.</p>
+<blockquote>
+<p>학생: "980 나누기 1000이니까… 98%요?"
+선생님: "맞아요. 98%. 이 모델은 환자를 <strong>단 한 명도 찾지 못했는데</strong>, 정확도가 98%예요. 이게 <strong>정확도의 함정</strong>입니다."</p>
+</blockquote>
+<p>이 순간이 수업에서 가장 강렬한 인지적 충격입니다. 조용히 기다리세요. 학생들이 스스로 "어…?" 소리를 낼 겁니다.</p>
+<h3 id="_7">두 가지 시나리오<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>학생은 코로나 또는 암 시나리오 중 하나를 선택합니다.</p>
+<table>
+<thead>
+<tr>
+<th>시나리오</th>
+<th>1000명 중 양성</th>
+<th>"전원 음성" 모델 정확도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>코로나</strong></td>
+<td>20명 (2%)</td>
+<td>98%</td>
+</tr>
+<tr>
+<td><strong>암 검진</strong></td>
+<td>5명 (0.5%)</td>
+<td>99.5%</td>
+</tr>
+</tbody>
+</table>
+<p>두 경우 모두, 정확도 수치만 보면 "놀라운 모델"처럼 보입니다. 하지만 실제로는 아무것도 하지 않는 모델입니다.</p>
+<h3 id="_8">정밀도와 재현율<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>선생님: "그래서 두 가지 지표가 더 필요해요."</p>
+</blockquote>
+<dl>
+<dt><strong>정밀도 (Precision)</strong></dt>
+<dd>모델이 "양성이다"라고 한 것들 중에서 진짜 양성의 비율입니다.</dd>
+<dd>→ <strong>양치기 소년 체크</strong>: 양성이라고 외칠 때 얼마나 믿을 수 있나?</dd>
+<dt><strong>재현율 (Recall)</strong></dt>
+<dd>진짜 양성들 중에서 모델이 잡아낸 비율입니다.</dd>
+<dd>→ <strong>그물망 체크</strong>: 실제 환자를 얼마나 놓치지 않고 건졌나?</dd>
+</dl>
+<div class="admonition example">
+<p class="admonition-title">직관적 비유</p>
+<p><strong>정밀도</strong>: 낚시꾼이 "물고기다!" 외칠 때 실제 물고기일 확률. 말이 맞는지.</p>
+<p><strong>재현율</strong>: 연못 안의 물고기를 몇 마리나 건져냈는지의 비율. 놓친 게 없는지.</p>
+<p>정밀도가 낮으면 오보가 많고, 재현율이 낮으면 진짜를 놓칩니다.</p>
+</div>
+<h3 id="_9">임계값 슬라이더 — 시소 체험<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>P9의 핵심 인터랙션입니다. 임계값(threshold) 슬라이더를 왼쪽(낮게)으로 내리면 모델이 "조금이라도 의심스러우면 양성"으로 처리합니다. 오른쪽(높게)으로 올리면 "확실할 때만 양성"으로 처리합니다.</p>
+<blockquote>
+<p>선생님: "임계값 슬라이더 움직여보세요. 정밀도와 재현율이 어떻게 변하는지 보세요."</p>
+</blockquote>
+<p><strong>예상 학생 반응:</strong></p>
+<blockquote>
+<p>민지: "임계값 낮추면 환자는 다 잡는데, 멀쩡한 사람도 양성이라고 해요."
+선생님: "그게 <strong>트레이드오프</strong>예요. 하나를 올리면 다른 하나가 내려가는 시소. 임계값 하나로는 동시에 둘 다 높일 수 없어요."</p>
+</blockquote>
+<h3 id="vs">코로나 vs. 암 — 어느 쪽이 더 중요할까?<a class="headerlink" href="#vs" title="Permanent link">&para;</a></h3>
+<p>이 대목에서 짝 토론을 2~3분 열어봅니다.</p>
+<blockquote>
+<p>선생님: "코로나 진단 모델에서는 정밀도와 재현율 중 어느 쪽이 더 중요할까요? 암 검진은요? 짝이랑 30초."</p>
+</blockquote>
+<p><strong>주요 관점:</strong></p>
+<ul>
+<li><strong>코로나(격리 부담 있음)</strong>: 멀쩡한 사람을 격리시키는 비용(낮은 정밀도)도 크고, 환자를 놓치는 위험(낮은 재현율)도 큽니다. 맥락에 따라 균형점이 다릅니다.</li>
+<li><strong>암(조기 발견이 생사를 가름)</strong>: 놓치면 큰일이니 재현율 우선. 검사비가 더 들더라도 의심되면 정밀 검사를 합니다.</li>
+</ul>
+<blockquote>
+<p>선생님: "정답이 없는 질문이에요. 그런데 이 질문을 던질 수 있는 사람이 AI를 잘 쓰는 사람이에요. <strong>상황에 따라 좋은 모델의 기준이 달라진다</strong>는 걸 아는 거니까요."</p>
+</blockquote>
+<div class="admonition warning">
+<p class="admonition-title">중요한 마무리 멘트</p>
+<p>"AI 윤리는 먼 얘기가 아니에요. 임계값 슬라이더 하나를 어디에 둘지가 누군가의 건강, 때로는 생사에 영향을 줄 수 있어요. 기술을 만드는 사람은 그 책임을 알아야 합니다."</p>
+</div>
+<hr />
+<h2 id="4750">정리 (47–50분)<a class="headerlink" href="#4750" title="Permanent link">&para;</a></h2>
+<h3 id="_10">핵심어 전달 게임<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<blockquote>
+<p>선생님: "오늘 배운 거 한 줄로 짝에게 말해보세요. 반드시 이 네 단어를 넣어야 합니다: <strong>일반화, 데이터, 정밀도, 재현율.</strong>"</p>
+</blockquote>
+<p>30초 짝 토론 후 두세 명 발표. 교사는 학생 표현을 그대로 살려서 "맞아요, 그게 핵심이에요"로 마무리합니다.</p>
+<blockquote>
+<p>선생님: "다음 시간엔 여러분이 직접 그림을 그리고, 그 그림으로 신경망을 학습시킬 거예요. 그리고 진짜 손글씨도 인식시켜 봅니다."</p>
+</blockquote>
+<hr />
+<h2 id="qa">❓ 예상 Q&amp;A<a class="headerlink" href="#qa" title="Permanent link">&para;</a></h2>
+<p><strong>Q1. 학습 데이터 정확도 100%인데 시험 데이터가 70%예요. 왜요?</strong></p>
+<blockquote>
+<p>A. 10명에 딱 맞는 가중치를 찾은 거예요. 우연히 그 10명에 잘 맞는 조합이었을 뿐, 진짜 패턴은 아닌 거예요. 이걸 <strong>과적합(overfitting)</strong>이라고 해요. 더 많은 데이터를 보여주면 우연의 요소가 줄고, 진짜 패턴만 남아요. P7에서 직접 봤죠.</p>
+</blockquote>
+<p><strong>Q2. 진짜 입시는 이것보다 훨씬 복잡하잖아요. AI로 입시 예측이 가능한가요?</strong></p>
+<blockquote>
+<p>A. 맞아요. 자기소개서, 면접, 추천서 같은 정성 정보는 수치화가 어려워요. 머신러닝은 수치만 다뤄서, 이 모델은 한계가 명확해요. 그래서 입시에 AI를 쓸 때는 항상 "어떤 정보가 빠져 있나?"를 생각해야 합니다. 기술의 경계를 아는 것도 중요한 리터러시예요.</p>
+</blockquote>
+<p><strong>Q3. TP, FP, TN, FN 너무 헷갈려요. 외우는 방법이 있나요?</strong></p>
+<blockquote>
+<p>A. P/N은 모델의 예측, T/F는 예측이 맞았는지 여부예요. 그러면 조합이 자연스럽게 읽혀요. <strong>TP = 양성(P)으로 예측했는데 맞음(T)</strong> = 진짜 양성을 잡은 것. <strong>FP = 양성(P)으로 예측했는데 틀림(F)</strong> = 아닌 걸 양성이라고 한 것. 영어 뜻에서 출발하면 외울 필요가 없어요.</p>
+</blockquote>
+<p><strong>Q4. 그럼 정확도는 아예 쓸모없는 지표인가요?</strong></p>
+<blockquote>
+<p>A. 아니에요. 합격자와 불합격자 수가 비슷하게 균형 잡혀 있을 때는 정확도가 좋은 지표예요. 문제는 <strong>클래스 불균형</strong>이 심할 때예요. 코로나 양성률 2%, 암 발생률 0.5%처럼 한쪽이 극히 적을 때 정확도는 오해를 부릅니다. 데이터 분포를 먼저 확인하는 습관이 중요해요.</p>
+</blockquote>
+<p><strong>Q5. F1 점수가 뭐예요?</strong></p>
+<blockquote>
+<p>A. 정밀도와 재현율을 하나로 합친 지표예요. 둘의 <strong>조화 평균</strong>이라서, 하나가 0에 가까우면 F1도 낮아져요. 두 지표 중 하나를 희생해서 다른 하나를 올리는 꼼수를 막는 역할을 합니다. 더 궁금하면 "F1 score"로 검색해봐요.</p>
+</blockquote>
+<p><strong>Q6. 임계값을 낮추면 재현율이 올라가는 이유가 뭐예요?</strong></p>
+<blockquote>
+<p>A. 임계값이 낮으면 모델이 "조금만 의심스러워도 양성"으로 분류해요. 그러면 진짜 환자는 거의 다 잡힙니다(재현율 ↑). 하지만 정상인도 양성으로 분류되는 경우가 많아지죠(정밀도 ↓). 반대로 임계값을 높이면 "확실할 때만 양성"이 되어서 정밀도는 올라가지만 환자를 더 많이 놓치게 됩니다(재현율 ↓).</p>
+</blockquote>
+<p><strong>Q7. 코로나 진단에서 정밀도와 재현율 중 어느 쪽이 더 중요한지 정말 정답이 없나요?</strong></p>
+<blockquote>
+<p>A. 수학적 정답은 없어요. 사회적 합의의 영역이에요. 의료 현장에서는 대체로 "놓치지 않음(재현율)"을 우선시하지만, 격리 비용·의료 자원 부족 상황에서는 균형을 봐야 해요. 이런 결정이 <strong>AI 윤리</strong>의 핵심 문제예요. 기술자도 이 맥락을 알아야 합니다.</p>
+</blockquote>
+<hr />
+<h2 id="_11">✅ 평가 체크리스트<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h2>
+<p>학생 스스로 확인하는 체크리스트입니다. 수업 마지막 3분, 짝끼리 교차 확인해도 좋습니다.</p>
+<table>
+<thead>
+<tr>
+<th>확인 항목</th>
+<th>기준</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>□ P6에서 시나리오 선택 후 학습 정확도 80% 이상 달성</td>
+<td>10명 중 8명 이상</td>
+</tr>
+<tr>
+<td>□ P7에서 40명 데이터로 시험 정확도 85% 이상 달성</td>
+<td>20명 중 17명 이상</td>
+</tr>
+<tr>
+<td>□ P8 혼동 행렬의 TP / FP / TN / FN 각각 말로 설명 가능</td>
+<td>짝에게 설명 후 확인</td>
+</tr>
+<tr>
+<td>□ P9 임계값 슬라이더로 정밀도-재현율 시소를 직접 관찰</td>
+<td>양 방향 움직여봄</td>
+</tr>
+<tr>
+<td>□ "정확도 98%인데 환자를 못 잡는 모델" 예시를 설명 가능</td>
+<td>코로나/암 시나리오</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_12">⚠️ 오개념 주의 포인트<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h2>
+<h3 id="1_3">오개념 1 — "학습 정확도가 높으면 좋은 모델이다"<a class="headerlink" href="#1_3" title="Permanent link">&para;</a></h3>
+<p>학습 데이터에서 높은 정확도를 보이더라도, 본 적 없는 데이터(시험 데이터)에서 정확도가 낮으면 의미가 없습니다. 진짜 평가 기준은 항상 <strong>unseen data</strong>입니다.</p>
+<p>P6 탭 3에서 이 순간이 자연스럽게 연출됩니다. "학습 데이터 100%, 시험 데이터 68%"라는 숫자를 학생 스스로 확인하게 하세요. 교사가 설명하는 것보다 훨씬 강렬합니다.</p>
+<h3 id="2_1">오개념 2 — "데이터가 많을수록 무조건 좋다"<a class="headerlink" href="#2_1" title="Permanent link">&para;</a></h3>
+<p>데이터 양이 중요하다는 것은 맞지만, <strong>질 나쁜 데이터</strong>를 많이 모으면 오히려 노이즈가 늘어납니다. 이 수업에서는 양에 집중하고, 3차시 P11~P12에서 "구분하기 어려운 클래스"를 다루면서 질의 문제로 자연스럽게 확장됩니다.</p>
+<h3 id="3">오개념 3 — "정밀도와 재현율을 동시에 올릴 수 있다"<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
+<p>임계값 하나만 조정할 때는 시소 관계입니다. 하나를 올리면 다른 하나는 내려갑니다. 단, <strong>모델 자체를 개선</strong>하면(더 많은 데이터, 더 좋은 구조) 둘 다 올라갈 수 있습니다. 임계값 슬라이더는 그 개선 없이 기존 모델 안에서 균형을 조정하는 것뿐입니다.</p>
+<h3 id="4_1">오개념 4 — "정확도가 낮으면 나쁜 모델이다"<a class="headerlink" href="#4_1" title="Permanent link">&para;</a></h3>
+<p>클래스 불균형 상황에서는 정확도가 낮아도 쓸 만한 모델이 될 수 있습니다. 예컨대 양성률 2%인 데이터에서 정밀도 80% / 재현율 75% 모델은 정확도가 80% 정도 되는데, 실제로 이 모델은 환자를 꽤 잘 잡습니다. 반면 "전원 음성" 모델은 정확도 98%지만 환자를 한 명도 못 잡죠. 지표 하나만 보지 말고, <strong>데이터 분포를 먼저</strong> 확인하는 습관이 중요합니다.</p>
+<hr />
+<h2 id="_13">🚀 확장 활동 (빠른 학생용)<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>P6 양쪽 시나리오 모두 풀기</strong>: 정시와 학종 둘 다 완료 후, 어느 쪽 가중치를 찾기가 쉬웠는지 비교해봅니다. 변수의 수가 같아도 데이터 패턴이 다르면 난이도가 달라진다는 점을 발견할 수 있습니다.</p>
+</li>
+<li>
+<p><strong>합격 임계 지점 탐색</strong>: P7 가상 인물 예측에서 자기 점수를 입력 후, 가중치 슬라이더를 조금씩 바꾸면서 "합격 → 불합격"으로 결과가 뒤집히는 순간을 찾아봅니다. 경계선(결정 경계)의 감각을 기릅니다.</p>
+</li>
+<li>
+<p><strong>코로나·암 둘 다 풀고 비교</strong>: P9에서 두 시나리오를 모두 완료하고, 각각 어떤 임계값이 사회적으로 합리적일지 토론 메모를 작성합니다. "왜 그 값을 골랐는가?"를 한 문장으로 정리하면 AI 윤리 글쓰기 연습이 됩니다.</p>
+</li>
+<li>
+<p><strong>F1 점수 자가 학습</strong>: F1 점수를 스스로 검색해서 정밀도·재현율과의 관계를 설명하는 한 페이지 메모를 작성합니다. 다음 차시 도입에 자원 발표를 받아도 좋습니다.</p>
+</li>
+</ul>
+<hr />
+<h2 id="_14">🤝 보충 활동 (어려워하는 학생용)<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><strong>데이터 표 종이 옮겨 적기</strong>: P6 ① 탭의 학생 10명 데이터를 노트에 옮겨 적고, 합격자 칸을 동그라미 표시합니다. "내신 1등급은 합격? 5등급은 불합격?" 같은 단순 패턴부터 손으로 찾습니다. 손으로 패턴을 추적하면서 가중치의 의미가 자연스럽게 자리를 잡습니다.</p>
+</li>
+<li>
+<p><strong>혼동 행렬 종이 그리기</strong>: 빈 2×2 표를 노트에 그리고, 짝의 P8 결과에서 학생들을 직접 네 칸에 분류해봅니다. 소프트웨어 없이 손으로 정리하면 TP/FP/TN/FN의 의미가 체화됩니다.</p>
+</li>
+<li>
+<p><strong>"전원 음성" 계산 확인</strong>: P9 시나리오에서 1000명 중 양성 20명을 설정했을 때, "전원 음성" 모델의 정확도를 직접 손으로 계산합니다. (980명 정상 + 0명 환자 잡음) ÷ 1000 = 98%. 숫자를 직접 계산하면 함정이 훨씬 선명하게 보입니다.</p>
+</li>
+<li>
+<p><strong>임계값 0.5 고정 체험</strong>: 슬라이더를 정중앙(0.5)에 고정하고 P9 결과만 확인합니다. 정밀도와 재현율이 각각 얼마인지 기록하고, 그 의미를 짝과 이야기해봅니다. 슬라이더를 안 움직여도 두 개념의 차이를 느낄 수 있습니다.</p>
+</li>
+</ul>
+<hr />
+<blockquote>
+<p><strong>2차시 한 줄 요약</strong>
+데이터를 더 모으면 모델이 좋아지고, 정확도 하나만 봐서는 안 되며, 정밀도와 재현율은 시소 관계다.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter04/" class="md-footer__link md-footer__link--prev" aria-label="이전: 1차시 — 단일 뉴런 + 학습 원리">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                1차시 — 단일 뉴런 + 학습 원리
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter06/" class="md-footer__link md-footer__link--next" aria-label="다음: 3차시 — 직접 만들고 큰 모델 체험">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                3차시 — 직접 만들고 큰 모델 체험
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 석리송 | Generated by Claude Sonnet 4.6 via <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
